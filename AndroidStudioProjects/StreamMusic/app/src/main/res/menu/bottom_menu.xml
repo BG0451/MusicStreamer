@@ -1,0 +1,18 @@
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/album"
+        android:icon="@drawable/vinyl"
+        android:title="@string/albums" />
+    <item
+        android:id="@+id/playlist"
+        android:icon="@drawable/music_player"
+        android:title="@string/songlist" />
+    <item
+        android:id="@+id/playback"
+        android:icon="@drawable/musical_note"
+        android:title="@string/playback" />
+    <item
+        android:id="@+id/user"
+        android:icon="@drawable/user"
+        android:title="@string/user" />
+</menu>

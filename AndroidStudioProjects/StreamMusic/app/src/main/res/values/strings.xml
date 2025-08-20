@@ -1,0 +1,21 @@
+<resources>
+    <string name="app_name">StreamMusic</string>
+    <string name="streammusic">StreamMusic</string>
+    <string name="username">Username</string>
+    <string name="password">Password</string>
+    <string name="log_in">Log In</string>
+    <string name="albumcover">AlbumCover</string>
+    <string name="album_cover">Album Cover</string>
+    <string name="album_name">Album Name</string>
+    <string name="artist_name">Artist Name</string>
+    <string name="user_name">User Name</string>
+    <string name="log_out">Log Out</string>
+    <string name="song_name">Song Name</string>
+    <string name="previous">Previous</string>
+    <string name="play_pause">Play/Pause</string>
+    <string name="next">Next</string>
+    <string name="albums">Albums</string>
+    <string name="songlist">SongList</string>
+    <string name="playback">Playback</string>
+    <string name="user">User</string>
+</resources>
