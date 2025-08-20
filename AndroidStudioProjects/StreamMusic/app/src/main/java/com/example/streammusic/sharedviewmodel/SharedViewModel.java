@@ -9,7 +9,6 @@ import java.util.List;
 public class SharedViewModel extends ViewModel {
     private final MutableLiveData<String> selectedAlbumId = new MutableLiveData<>();
     private final MutableLiveData<SongInfo> selectedSongInfo = new MutableLiveData<>();
-    private final MutableLiveData<List<SongInfo>> songIdList = new MutableLiveData<>();
     private final MutableLiveData<List<SongInfo>> songInfoList = new MutableLiveData<>();
 
     public void selectAlbum(String albumId) {

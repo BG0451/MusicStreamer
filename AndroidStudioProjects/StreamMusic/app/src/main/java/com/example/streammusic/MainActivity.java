@@ -47,6 +47,7 @@ public class MainActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_main);
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
@@ -62,6 +63,18 @@ public class MainActivity extends AppCompatActivity {
 
         db = AppDatabase.getInstance(getApplicationContext());
         albumDao = db.albumDao();
+
+        SharedPreferences sharedPreferences = getSharedPreferences("UserPrefs", MODE_PRIVATE);
+        String token = sharedPreferences.getString("token", null);
+        long expirationTime = sharedPreferences.getLong("token_expiration", 0);
+
+        if (token != null && !token.isEmpty() && System.currentTimeMillis() < expirationTime) {
+            username.setFocusable(false);
+            password.setFocusable(false);
+            username.setEnabled(false);
+            password.setEnabled(false);
+            fetchAndStoreAlbumsThenRedirect(token);
+        }
     }
 
     public void onClickLogInButton(View view) {
@@ -83,8 +96,14 @@ public class MainActivity extends AppCompatActivity {
 
                     LoginResponse loginResponse = response.body();
 
+                    long oneWeekInMillis = 7 * 24 * 60 * 60 * 1000;
+                    long expirationTime = System.currentTimeMillis() + oneWeekInMillis;
+
                     SharedPreferences sharedPreferences = getSharedPreferences("UserPrefs", MODE_PRIVATE);
                     SharedPreferences.Editor editor = sharedPreferences.edit();
+
+                    editor.putString("token", loginResponse.getToken());
+                    editor.putLong("token_expiration", expirationTime);
 
                     editor.putString("id", loginResponse.getId());
                     editor.putBoolean("isAdmin", loginResponse.isAdmin());
